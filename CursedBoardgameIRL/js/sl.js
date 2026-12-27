@@ -71,6 +71,7 @@ playertoken.stats = {
 "polycule":0,
 "fluid addiction":0,
 "lactation":0,
+"nymph":0,
 "looks":0,
 "hair removal":0,
 "sleepy":0,
@@ -839,6 +840,7 @@ function ApplyEffect(seldat)
 			case "Polycule": PrepareTF();attribute="polycule"; adjust_attrib(attribute,1); break;
 			case "Fluid Addiction": PrepareTF();attribute="fluid addiction"; adjust_attrib(attribute,1); break;
 			case "Lactation": PrepareTF();attribute="lactation"; adjust_attrib(attribute,1); break;
+			case "Wood Nymph": PrepareTF();attribute="nymph"; adjust_attrib(attribute,1); break;
 			case "Looks": PrepareTF();attribute="looks"; adjust_attrib(attribute,1); break;
 			case "Hair Removal": PrepareTF();attribute="hair removal"; adjust_attrib(attribute,1); break;
 			case "Sleepy": PrepareTF();attribute="sleepy"; adjust_attrib(attribute,1); break;
@@ -852,7 +854,7 @@ function ApplyEffect(seldat)
 			case "Palette Swap": 
 			PrepareTF();
 			attribute=""; adjust_attrib("palette swap",1);
-			var hrc = ["Auburn","Black","Blonde","Blue","Brown","Brunette","Chesnut","Gray","Green","Pink","Platinum blonde","Red","White"];
+			var hrc = ["Auburn","Black","Blonde","Brown","Brunette","Chesnut","Gray","Green","Platinum blonde","Red"];
 			var eyc = ["Blue","Green","Dark brown","Brown","Hazel","Amber","Gray"];
 			playertoken.stats["hair color"] = hrc[Math.floor(Math.random() * hrc.length)];
 			playertoken.stats["eye color"] = eyc[Math.floor(Math.random() * eyc.length)];
@@ -1255,6 +1257,7 @@ function stringify_player(verbose)
 		arr.push("polycule");
 		arr.push("fluid addiction");
 		arr.push("lactation");
+		arr.push("nymph");
 		arr.push("looks");
 		arr.push("hair removal");
 		arr.push("sleepy");
