@@ -8,6 +8,37 @@ This version of the CYOA was edited by KOrlong in July 2020, based on the fantas
   
 */
 
+function randomizeCellIds(cells)
+{
+	var ids = [];
+	var lengths = [];
+	for(var i=0;i<cells.length;++i)
+	{
+		lengths.push(cells[i].cellid.length);
+		for(var j=0;j<cells[i].cellid.length;++j)
+		{
+			ids.push(cells[i].cellid[j]);
+		}
+	}
+
+	for(var i=ids.length-1;i>0;--i)
+	{
+		var j = Math.floor(Math.random() * (i+1));
+		var temp = ids[i];
+		ids[i] = ids[j];
+		ids[j] = temp;
+	}
+
+	var offset = 0;
+	for(var i=0;i<cells.length;++i)
+	{
+		cells[i].cellid = ids.slice(offset,offset+lengths[i]);
+		offset += lengths[i];
+	}
+}
+
+randomizeCellIds(configCells);
+
 var playertoken = new Object();	
 var cellsdata = TAFFY(configCells)().get();
 var fxdata = TAFFY(configEffects);
@@ -798,7 +829,12 @@ function ApplyEffect(seldat)
 			break;
 			case "Ass Expansion": PrepareTF();attribute="ass size"; adjust_attrib(attribute,1); break;
 			case "Orientation Change": PrepareTF();attribute="orientation"; 
-			playertoken.stats["orientation"] = Math.floor(Math.random() * 3);
+			var newOrientation = Math.floor(Math.random() * 2);
+			if(newOrientation >= playertoken.stats["orientation"])
+			{
+				newOrientation++;
+			}
+			playertoken.stats["orientation"] = newOrientation;
 			break;
 			case "Increased Libido": PrepareTF();attribute="increased libido"; adjust_attrib(attribute,1); break;
 			case "Increased Sensitivity": PrepareTF();attribute="increased sensitivity"; adjust_attrib(attribute,1); break;
